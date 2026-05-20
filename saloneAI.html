@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SalonAI | Unified Inbox</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#c8c8b0",
+                    "surface-container-low": "#1a1c1c",
+                    "on-tertiary-fixed-variant": "#574500",
+                    "on-surface-variant": "#c4c7c7",
+                    "on-surface": "#e2e2e2",
+                    "tertiary-fixed-dim": "#e9c349",
+                    "secondary-fixed": "#e4e4cc",
+                    "tertiary-container": "#181100",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#303221",
+                    "background": "#121414",
+                    "tertiary": "#e9c349",
+                    "surface-container-high": "#282a2b",
+                    "surface-bright": "#37393a",
+                    "outline": "#8e9192",
+                    "on-secondary-fixed-variant": "#474836",
+                    "surface-container": "#1e2020",
+                    "on-error-container": "#ffdad6",
+                    "outline-variant": "#444748",
+                    "on-primary-fixed": "#1c1b1b",
+                    "primary-fixed": "#e5e2e1",
+                    "error-container": "#93000a",
+                    "on-primary-fixed-variant": "#474646",
+                    "surface": "#121414",
+                    "surface-container-lowest": "#0c0f0f",
+                    "on-error": "#690005",
+                    "on-secondary-container": "#b9baa3",
+                    "on-primary-container": "#7e7d7d",
+                    "surface-tint": "#c8c6c5",
+                    "inverse-surface": "#e2e2e2",
+                    "secondary-container": "#494a38",
+                    "on-tertiary-container": "#987a00",
+                    "on-tertiary": "#3c2f00",
+                    "secondary": "#c8c8b0",
+                    "on-secondary-fixed": "#1b1d0e",
+                    "inverse-on-surface": "#2f3131",
+                    "surface-dim": "#121414",
+                    "primary-container": "#121212",
+                    "inverse-primary": "#5f5e5e",
+                    "surface-variant": "#333535",
+                    "primary": "#c8c6c5",
+                    "on-tertiary-fixed": "#241a00",
+                    "tertiary-fixed": "#ffe088",
+                    "on-background": "#e2e2e2",
+                    "surface-container-highest": "#333535",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-primary": "#313030"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding-mobile": "24px",
+                    "section-gap": "120px",
+                    "gutter": "24px",
+                    "container-padding-desktop": "64px",
+                    "base": "8px",
+                    "component-gap": "16px"
+            },
+            "fontFamily": {
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-sm": ["Playfair Display"],
+                    "label-md": ["Hanken Grotesk"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Playfair Display"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(233, 195, 73, 0.1);
+        }
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(233, 195, 73, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(233, 195, 73, 0.2);
+            border-radius: 10px;
+        }
+        .aura-pulse {
+            animation: pulse 4s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; filter: blur(4px); }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden h-screen flex flex-col">
+<!-- Top AppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex justify-between items-center px-gutter py-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary cursor-pointer active:scale-95 transition-transform">menu</span>
+<h1 class="font-headline-md text-headline-md font-bold text-tertiary tracking-tight">SalonAI</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex items-center gap-8 font-label-md text-on-surface-variant">
+<a class="hover:text-tertiary transition-colors" href="dashbod.html">Dashboard</a>
+<a class="text-tertiary border-b-2 border-tertiary pb-1" href="saloneAI.html">Inbox</a>
+<a class="hover:text-tertiary transition-colors" href="integrations.html">Inventory</a>
+</div>
+<img alt="Salon Owner Profile" class="w-10 h-10 rounded-full border border-tertiary/30 cursor-pointer active:scale-95 transition-transform" data-alt="A professional portrait of a sophisticated salon owner in a modern, luxury beauty studio. The lighting is soft and cinematic, highlighting gold accents in the background decor. The overall aesthetic is clean, upscale, and minimalist with a dark-mode atmospheric palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWVgtt2gT9FHzANcNhkdgumMreKKw4N49CDisQWYOgdIcmsVOGLxv0g-zLXBLT6liIFQp7ZWQtmCBWIPJavXTL4lD7C1QLBeeIDURBBn7pPub0D1VK8BEtog4wMXTDDdWaxmFObr7WNjudiWz_qcghHRFzdHUF3OVb85e7bRMS81oeGfPzwrHOn1VojGrKt6f4lEldarEwQcpReUq_Iw3VGhIxneiJxAeIo-LHuOMv6dRGLyTLPXpOR1eb7SlkqoTphpfcGn_D5g"/>
+</header>
+<main class="flex-1 mt-20 mb-20 md:mb-0 px-4 md:px-container-padding-desktop flex flex-col md:flex-row gap-component-gap overflow-hidden">
+<!-- Sidebar: Conversation List -->
+<section class="w-full md:w-1/3 flex flex-col gap-4 py-4 h-full overflow-hidden">
+<div class="flex flex-col gap-4 shrink-0">
+<div class="flex justify-between items-end">
+<h2 class="font-headline-sm text-headline-sm text-tertiary">Unified Inbox</h2>
+<span class="text-label-sm text-on-surface-variant">12 Unread</span>
+</div>
+<!-- Search & Filters -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-high border-none border-b-2 border-outline-variant focus:border-tertiary transition-colors pl-10 pr-4 py-3 rounded-lg text-body-md outline-none" placeholder="Search conversations..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
+<button class="px-4 py-2 bg-tertiary text-on-tertiary rounded-full text-label-md font-bold whitespace-nowrap">All</button>
+<button class="px-4 py-2 glass-card text-on-surface-variant rounded-full text-label-md whitespace-nowrap hover:bg-white/5 transition-colors">WhatsApp</button>
+<button class="px-4 py-2 glass-card text-on-surface-variant rounded-full text-label-md whitespace-nowrap hover:bg-white/5 transition-colors">Instagram</button>
+<button class="px-4 py-2 glass-card text-on-surface-variant rounded-full text-label-md whitespace-nowrap hover:bg-white/5 transition-colors">Messenger</button>
+</div>
+<!-- AI Insight Card -->
+<div class="glass-card p-4 rounded-xl border-l-4 border-tertiary flex items-center gap-4 gold-glow">
+<div class="relative">
+<span class="material-symbols-outlined text-tertiary aura-pulse" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-tertiary">AI Concierge Active</p>
+<p class="text-label-sm text-on-surface-variant">Handling 8 active inquiries right now.</p>
+</div>
+</div>
+</div>
+<!-- List Area -->
+<div class="flex-1 overflow-y-auto custom-scrollbar flex flex-col gap-2 pr-1">
+<!-- Item: Active AI -->
+<div class="glass-card p-4 rounded-xl border-l-4 border-tertiary bg-white/5 cursor-pointer transition-all hover:bg-white/10">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full border border-tertiary/20" data-alt="Close up portrait of a stylish young woman with elegant makeup, set in a blurred luxury interior. Deep charcoal and gold color palette, soft focus lighting, premium beauty brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDybpaXQtckrWJ0f71KhgYJz_AcvAZMxxnsyWXPul7MF_ncY40eSZpbnrt3BgWVpY6PIsmO_LnzZsHKBT7CL1-PRT1KMqJTJeZh21WuQ-Y5LPLJQDTts9QsKm7d3w1nan6DJUtchynEcHqEHXy918EY1PVNgIjWw-AFVEjQJigQt71Yg5Nu8igeLWCFQ_XIybZ3mxWYmz-nINrvJDSpiVIikw2lmjcSoJ7EnbXb-E4Qdruo_H5Qqpg4M-PFnyN4AeUwA88m7prU-g"/>
+<span class="absolute -bottom-1 -right-1 material-symbols-outlined text-[16px] text-[#25D366]">chat</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-bold text-on-surface truncate">Elena Belova</h4>
+<span class="text-label-sm text-on-surface-variant">2m ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant truncate italic">AI: "Your Balayage appointment is confirmed for Tuesday at 2 PM..."</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-tertiary/10 text-tertiary uppercase tracking-wider border border-tertiary/20">AI Active</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container/30 text-secondary-fixed-dim uppercase tracking-wider">Booking Pending</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Item: Human Needed -->
+<div class="glass-card p-4 rounded-xl border-l-4 border-transparent cursor-pointer transition-all hover:bg-white/5">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full border border-outline/20" data-alt="A distinguished man with a groomed beard and sharp haircut in a high-end salon setting. Dramatic side-lighting, dark aesthetic, luxury grooming atmosphere, polished look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB566V5eOpWECDcvNPkXKqpTI0enk9bsX34RKbF1YnXhZVScOHm-BHyO9BhHf4QzeBe4dy3A2W4jJJ8L026pLdAgEPJku41Mlb6Rxfp5VlKMwZJ36-FGWtSSVJi89fOHOi2JefJ3ztPhMNzswQfTQ2-IdknRzxEdQua73aB4uFc3oRUXlG4x3jOcwndLXs6v6XVNMwTuocGeASBt6PiGbBj2Ad_ZOJKS8a5CsshDiX5w4JRisFxFhnHzh4G9Exb9E3xkw5wyEa3xQ"/>
+<span class="absolute -bottom-1 -right-1 material-symbols-outlined text-[16px] text-[#E1306C]">photo_camera</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-bold text-on-surface truncate">Julian Marc</h4>
+<span class="text-label-sm text-on-surface-variant">14m ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant truncate font-semibold">"I'm allergic to certain dyes, can we discuss options?"</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-error/10 text-error uppercase tracking-wider border border-error/20">Human Needed</span>
+<div class="w-2 h-2 rounded-full bg-error animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- More Items -->
+<div class="glass-card p-4 rounded-xl border-l-4 border-transparent cursor-pointer transition-all hover:bg-white/5 opacity-70">
+<div class="flex gap-3">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full border border-outline/20" data-alt="Portrait of a young man with a creative, modern haircut in a sleek urban salon. Soft studio lighting, minimalist background with dark gray tones and golden rim lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSloEpFXlMH7wzY3X_gE0NvcHgY05qhxrY78hQWYL3g2lIUw1K-kVVy9q8tXO-woILVADHM5xpOxr65MOFJprHFgZQAucmgu2FWLSxIe-LhRZs7_dDYBXgjUyIDAvGHG17Nzwcgu4yZKgr5sBW9yNicaNxb7quBzYdon-AU-6rNATCGSmQPd1m1OYaISJjbU2M8YA6nFP7pcwjCZyTluzCMzPztcg4McnZmnFwTFhLiuopQmG8ZHKU6os9ytv4GujRX8DOM8-4bQ"/>
+<span class="absolute -bottom-1 -right-1 material-symbols-outlined text-[16px] text-[#0084FF]">forum</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<h4 class="font-bold text-on-surface truncate">Sarah Reed</h4>
+<span class="text-label-sm text-on-surface-variant">1h ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant truncate">"Thanks for the tip! See you next week."</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Workspace: Conversation Detail -->
+<section class="hidden md:flex flex-1 flex-col glass-card my-4 rounded-2xl overflow-hidden relative">
+<!-- Chat Header -->
+<div class="p-6 border-b border-outline-variant/10 flex justify-between items-center bg-white/5">
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full border border-tertiary/20" data-alt="Portrait of Elena Belova, a client in a high-end salon context. Sophisticated lighting, luxury textures, gold and dark charcoal theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCENXbPNcbJzUuGGVd1UqEasJqo3G5su5oL2EIDMotFGrNy4olPHb7Mbcxq69dAsV_cn4Am6tYVghJ2b4LiCZ32hbQHFtiXDpkn5tJKhbG8CdWpsNL1GEaE5sJ7sInneQ6-aR9yIYoLarvTnVthEv50Z-Bse-BQ_aUFIT8wsUIkj09Jt3t71usyW1SJlrDZRInxyrmMpIphi-ZIH-AViwJSdLOnT864n5pWl8A875iP7wDkIRJmLQdxIN4Jl78tU3KsbZ1v-WXhxA"/>
+<div>
+<h3 class="font-headline-sm text-on-surface">Elena Belova</h3>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_#e9c349]"></span>
+<span class="text-label-sm text-tertiary font-bold uppercase tracking-widest">AI Concierge Handling</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="p-2 rounded-full glass-card hover:bg-white/10 transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">call</span>
+</button>
+<button class="px-6 py-2 bg-tertiary text-on-tertiary font-bold rounded-lg shadow-lg active:scale-95 transition-transform">
+                        Take Control
+                    </button>
+</div>
+</div>
+<!-- Chat Messages -->
+<div class="flex-1 p-6 overflow-y-auto custom-scrollbar flex flex-col gap-6">
+<!-- Time Divider -->
+<div class="flex justify-center">
+<span class="text-label-sm text-on-surface-variant bg-surface-container-high px-4 py-1 rounded-full">Today, 10:24 AM</span>
+</div>
+<!-- Incoming Message -->
+<div class="flex gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full self-end" data-alt="Avatar image of Elena Belova." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_tHQYtEYXMMOWLtwoYhSS-n059Sd49pNw6KJQQKpNOD6mQmK6clfyxECLZwI9kDxn5mYHwdqt2zBrrtOeHGpdVups2Q8EyeSg8lfTxq3-Gm9_wNwoSlGOOqym4i6OtCAXH3WixxTvPOPoYUvB3MUGL7yyEUnr_n86-Pm_53H9vmtgWLVqRMwGc3iXu9fWkY4dhHy9lc10LYhG5lAj-nLlmseR3PIw2NlJFLLfaJlrgg6r1HNhd93uNb7RtrRK6CJug7BbuNenkA"/>
+<div class="glass-card p-4 rounded-2xl rounded-bl-none">
+<p class="text-body-md text-on-surface">Hi! I saw the post on Instagram. I'd love to book a Balayage session with Marc. Do you have anything available on Tuesday?</p>
+</div>
+</div>
+<!-- AI Response -->
+<div class="flex flex-col items-end gap-1">
+<div class="max-w-[80%] p-5 rounded-2xl rounded-br-none border border-tertiary/30 bg-tertiary/5 relative gold-glow">
+<div class="absolute -top-3 right-4 bg-tertiary text-on-tertiary text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-tighter flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span> AI Response
+                        </div>
+<p class="text-body-md text-on-surface leading-relaxed">Hello Elena! I'd be happy to help you with that. Marc is indeed available on Tuesday. I have slots at 10:00 AM and 2:00 PM. Would you like to secure one of these times?</p>
+</div>
+<span class="text-label-sm text-tertiary/70 mr-2">Sent 10:26 AM • WhatsApp</span>
+</div>
+<!-- Incoming Message 2 -->
+<div class="flex gap-3 max-w-[80%]">
+<img class="w-8 h-8 rounded-full self-end" data-alt="Avatar image of Elena Belova." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcvs4iBNHjGSBuhnf_Bz9cYaDzet5X0XuEr3MGfIKPBH_SeNMUKr8fkj-SzVbGOv_QBxUheZf9IBGiDxYyDOwxWgJIL3koVUQrBT48JAjs9LD5Qu2KApGMxiNPsZuKlB8nedrgNQ27jSiyDUllVL2pnFQP_7bOllMstKDv05Vp7jEerg_d6wROMVN_F1THoUoEGVh12lTLzAL_JEwM1ZRdAMjM-SJsjTVfwLj4whGkkLf8rRUFc0kVzZSQriASHljTnAgSB2HFYw"/>
+<div class="glass-card p-4 rounded-2xl rounded-bl-none">
+<p class="text-body-md text-on-surface">The 2:00 PM slot sounds perfect!</p>
+</div>
+</div>
+<!-- AI Response 2 (Typing) -->
+<div class="flex flex-col items-end gap-1">
+<div class="max-w-[80%] p-4 rounded-2xl rounded-br-none border border-tertiary/20 bg-white/5 flex gap-2">
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-bounce"></span>
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+<span class="w-1.5 h-1.5 bg-tertiary rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+</div>
+<span class="text-label-sm text-tertiary/50 mr-2 italic">AI is finalizing booking...</span>
+</div>
+</div>
+<!-- Chat Input -->
+<div class="p-6 bg-surface-container-lowest border-t border-outline-variant/10">
+<div class="flex items-center gap-4 glass-card p-2 rounded-xl focus-within:ring-1 ring-tertiary/30 transition-all">
+<button class="p-2 text-on-surface-variant hover:text-tertiary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-body-md text-on-surface" placeholder="Type a message (or let AI handle it)..." type="text"/>
+<button class="p-3 bg-tertiary/10 text-tertiary rounded-lg hover:bg-tertiary/20 transition-all active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 w-full rounded-t-xl z-50 bg-surface-container/90 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0_-8px_32px_rgba(0,0,0,0.3)] flex justify-around items-center h-20 px-4 pb-safe">
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">content_cut</span>
+<span class="font-label-sm text-label-sm">Services</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 active:scale-90 transition-transform duration-200">
+<div class="relative">
+<span class="material-symbols-outlined aura-pulse">auto_awesome</span>
+</div>
+<span class="font-label-sm text-label-sm">AI Aura</span>
+</div>
+<div class="flex flex-col items-center justify-center text-tertiary font-bold relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-tertiary after:rounded-full active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forum</span>
+<span class="font-label-sm text-label-sm">Inbox</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/70 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interaction for clicking conversation items
+        document.querySelectorAll('.glass-card.cursor-pointer').forEach(item => {
+            item.addEventListener('click', function() {
+                // Visual feedback
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 100);
+            });
+        });
+
+        // Atmospheric effect: subtle mouse tracking glow
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            document.body.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(233, 195, 73, 0.03) 0%, rgba(18, 20, 20, 1) 50%)`;
+        });
+    </script>
+</body></html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(233, 195, 73, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #e9c349 0%, #ffe088 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .aura-glow {
+            box-shadow: 0 0 20px rgba(233, 195, 73, 0.15);
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#ffdad6",
+                        "surface-dim": "#121414",
+                        "surface": "#121414",
+                        "error": "#ffb4ab",
+                        "outline": "#8e9192",
+                        "primary": "#c8c6c5",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "on-tertiary": "#3c2f00",
+                        "tertiary-fixed": "#ffe088",
+                        "on-secondary": "#303221",
+                        "outline-variant": "#444748",
+                        "background": "#121414",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-tint": "#c8c6c5",
+                        "on-background": "#e2e2e2",
+                        "tertiary-container": "#181100",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "primary-container": "#121212",
+                        "on-secondary-fixed-variant": "#474836",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-container-low": "#1a1c1c",
+                        "on-surface-variant": "#c4c7c7",
+                        "on-primary-container": "#7e7d7d",
+                        "surface-variant": "#333535",
+                        "surface-container-lowest": "#0c0f0f",
+                        "primary-fixed": "#e5e2e1",
+                        "secondary": "#c8c8b0",
+                        "inverse-primary": "#5f5e5e",
+                        "surface-container-high": "#282a2b",
+                        "surface-bright": "#37393a",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-container-highest": "#333535",
+                        "on-secondary-container": "#b9baa3",
+                        "tertiary": "#e9c349",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "surface-container": "#1e2020",
+                        "on-tertiary-fixed": "#241a00",
+                        "error-container": "#93000a",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-error": "#690005",
+                        "on-surface": "#e2e2e2",
+                        "on-primary": "#313030",
+                        "inverse-on-surface": "#2f3131",
+                        "on-tertiary-container": "#987a00",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed-variant": "#474646",
+                        "secondary-container": "#494a38"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "component-gap": "16px",
+                        "gutter": "24px",
+                        "container-padding-desktop": "64px",
+                        "section-gap": "120px",
+                        "container-padding-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Playfair Display"],
+                        "label-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "display-lg-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.03em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<div class="flex justify-between items-center px-gutter py-4 w-full max-w-full">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform text-tertiary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-tertiary tracking-tight">SalonAI</h1>
+</div>
+<div class="hidden md:flex items-center gap-8 font-label-md text-on-surface-variant">
+<a class="hover:text-tertiary transition-colors" href="home.html">Home</a>
+<a class="hover:text-tertiary transition-colors" href="dashbod.html">Dashboard</a>
+<a class="hover:text-tertiary transition-colors" href="features.html">Features</a>
+<a class="hover:text-tertiary transition-colors" href="saloneAI.html">SalonAI</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-tertiary">notifications</span>
+<div class="w-10 h-10 rounded-full bg-surface-container overflow-hidden border border-tertiary/20">
+<img alt="Salon Owner Profile" class="w-full h-full object-cover" data-alt="A close-up professional portrait of a stylish salon owner in a sophisticated, dimly lit modern beauty studio. He is wearing a tailored charcoal vest over a crisp shirt. The background features blurred glass shelves with premium hair care products and warm, golden ambient lighting, consistent with a luxury digital concierge brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDidGe6x_dQLG7jAsHd9zJDc-5lR5wkWmWwF4tbyMonj5DEWLLjIotgYHhrBPJa2u6hCIOPXAI4i4WeRPmVpNmekG47fQTyIA9VRemJGmbEnKE_P0nhrKtZtxzz4sPu-JjL5k_uNTmcKKbC9_dmLPpsSNwcSxut0fNSk8hXHm3792v6_FpXk_JMmjdrr6gKCcyxxM6xHOO0RkEyF7N4892qAzhTXhoXYDWHvSPlCAIS3LRkjn0eMhWnzcP1bfU1Kl4dRUVtr4lgZw"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 px-container-padding-mobile md:px-container-padding-desktop max-w-7xl mx-auto space-y-component-gap">
+<!-- Profile Hero Card (Bento Top) -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-component-gap pt-8">
+<div class="lg:col-span-2 glass-card rounded-xl p-8 flex flex-col md:flex-row gap-8 items-center md:items-start relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-tertiary/5 blur-3xl -z-10 rounded-full transform translate-x-1/2 -translate-y-1/2"></div>
+<div class="relative">
+<div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-2 border-tertiary p-1">
+<img alt="Alex Johnson" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a sophisticated man in his 30s with a perfectly groomed beard and modern hairstyle, looking directly at the camera with a confident expression. He is set against a dark, moody background with subtle gold light flares. The overall aesthetic is editorial and premium, representing an Elite Member of a luxury salon service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwrNbOn8Dvhc1jtUwaZVML0MCDJH2_8P0IioHBH_i8qt5bFUwOXua6GCUehDpYW4_q6H7H73dkm2cW74tVxvd9fsineoFK1p3mm5SMqQzumnedcFtRXIyByGCu1kzeluAztT1t8iS-85ZaYRASS4nNUvOYGwoRhjmuf27ApUf9oAUii6OjwsQIKKrTinUfXZLf9iDDAO4uwrF1vpIL0VAvnHjpHM06gCetwIC3hUAsa7WSKaJmHVjeXEGC12vLFywuKGbvC8tSlA"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-tertiary text-on-tertiary px-3 py-1 rounded-full text-label-sm font-bold shadow-lg">
+                        ELITE
+                    </div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<div class="flex flex-col md:flex-row md:items-baseline gap-2 mb-2">
+<h2 class="font-headline-md text-headline-md font-bold">Alex Johnson</h2>
+<span class="text-on-surface-variant font-label-md">Member since Oct 2022</span>
+</div>
+<p class="text-on-surface-variant mb-6 max-w-md">Frequent visitor known for "The Signature Sculpt" and premium facial rituals. Prefers evening appointments and the VIP lounge.</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/10">
+<p class="text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Total Spending</p>
+<p class="font-headline-sm text-headline-sm text-tertiary">$4,250.00</p>
+</div>
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/10">
+<p class="text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Visits</p>
+<p class="font-headline-sm text-headline-sm text-tertiary">42</p>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card rounded-xl p-8 flex flex-col justify-between">
+<h3 class="font-headline-sm text-headline-sm text-tertiary mb-6">Contact &amp; Details</h3>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">call</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Phone Number</p>
+<p class="font-label-md text-label-md">+1 (555) 012-3456</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">event_available</span>
+</div>
+<div>
+<p class="text-label-sm text-on-surface-variant">Last Appointment</p>
+<p class="font-label-md text-label-md">May 24, 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">stars</span>
+</div>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="bg-tertiary/10 text-tertiary border border-tertiary/20 px-2 py-0.5 rounded text-[10px] font-bold">HAIR DESIGN</span>
+<span class="bg-tertiary/10 text-tertiary border border-tertiary/20 px-2 py-0.5 rounded text-[10px] font-bold">BEARD CRAFT</span>
+</div>
+</div>
+</div>
+<button class="mt-8 w-full bg-gradient-to-r from-tertiary to-tertiary-fixed text-on-tertiary py-3 rounded-lg font-bold active:scale-95 transition-transform shadow-lg shadow-tertiary/20">
+                    Book New Service
+                </button>
+</div>
+</section>
+<!-- Analytics & AI Insights (Middle Row) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-component-gap">
+<div class="lg:col-span-2 glass-card rounded-xl p-8">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline-sm text-headline-sm">Spending Analytics</h3>
+<select class="bg-transparent border-none text-tertiary text-label-sm focus:ring-0">
+<option>Last 6 Months</option>
+<option>Year to Date</option>
+</select>
+</div>
+<div class="h-48 flex items-end justify-between gap-2">
+<!-- Simple CSS Bar Chart -->
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[40%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-bright p-1 rounded text-[10px]">$240</div>
+</div>
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[65%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-bright p-1 rounded text-[10px]">$380</div>
+</div>
+<div class="flex-1 bg-tertiary/40 rounded-t-sm h-[85%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-bright p-1 rounded text-[10px]">$520</div>
+</div>
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[55%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-bright p-1 rounded text-[10px]">$310</div>
+</div>
+<div class="flex-1 bg-tertiary rounded-t-sm h-[95%] relative group aura-glow">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-bright p-1 rounded text-[10px]">$640</div>
+</div>
+<div class="flex-1 bg-surface-container-highest rounded-t-sm h-[75%] relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-bright p-1 rounded text-[10px]">$440</div>
+</div>
+</div>
+<div class="flex justify-between mt-4 text-[10px] text-on-surface-variant uppercase tracking-tighter">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-8 relative overflow-hidden group">
+<div class="absolute -bottom-8 -right-8 opacity-10 transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-tertiary mb-4">AI Aura Insight</h3>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                    "Alex shows high affinity for <span class="text-tertiary font-bold">Deep Scalp Hydration</span> during peak work weeks. Consider suggesting the 'Executive Renewal' package on his next Tuesday visit."
+                </p>
+<div class="mt-6 flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="text-label-sm font-bold uppercase">92% Acceptance Likelihood</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-8">
+<h3 class="font-headline-sm text-headline-sm mb-6">Most Booked</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">content_cut</span>
+<span class="text-label-md">Beard Sculpt</span>
+</div>
+<span class="font-bold">18x</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">face</span>
+<span class="text-label-md">Ozone Facial</span>
+</div>
+<span class="font-bold">12x</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">spa</span>
+<span class="text-label-md">Head Spa</span>
+</div>
+<span class="font-bold">7x</span>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant/10">
+<div class="flex items-center justify-between text-on-surface-variant text-[12px]">
+<span>Cancellation Rate</span>
+<span class="text-emerald-500 font-bold">0%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Visit History (Timeline) -->
+<section class="glass-card rounded-xl p-8">
+<h3 class="font-headline-sm text-headline-sm mb-8">Visit History &amp; AI Upgrades</h3>
+<div class="space-y-0 relative">
+<!-- Timeline Line -->
+<div class="absolute left-6 top-0 bottom-0 w-[1px] bg-outline-variant/30"></div>
+<!-- History Item 1 -->
+<div class="relative pl-16 pb-12 group">
+<div class="absolute left-4 top-1 w-4 h-4 rounded-full bg-tertiary group-hover:ring-4 ring-tertiary/20 transition-all"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<p class="text-label-sm text-tertiary font-bold uppercase tracking-wider mb-1">May 24, 2024</p>
+<h4 class="font-headline-sm text-headline-sm mb-1">Elite Grooming + Beard Craft</h4>
+<p class="text-on-surface-variant text-body-md">Lead Stylist: Marco Rossi • 90 min</p>
+</div>
+<div class="bg-tertiary/5 border border-tertiary/20 p-4 rounded-lg md:max-w-xs">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-label-sm font-bold text-tertiary">AI UPGRADE ACCEPTED</span>
+</div>
+<p class="text-[12px] italic text-on-surface-variant">"Silver Fox" Toning Treatment (+ $45.00)</p>
+</div>
+</div>
+</div>
+<!-- History Item 2 -->
+<div class="relative pl-16 pb-12 group">
+<div class="absolute left-4 top-1 w-4 h-4 rounded-full bg-surface-variant group-hover:ring-4 ring-tertiary/20 transition-all"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<p class="text-label-sm text-on-surface-variant font-bold uppercase tracking-wider mb-1">April 12, 2024</p>
+<h4 class="font-headline-sm text-headline-sm mb-1">The Signature Sculpt</h4>
+<p class="text-on-surface-variant text-body-md">Lead Stylist: Elena Vance • 60 min</p>
+</div>
+<div class="text-on-surface-variant/40 flex items-center gap-2 px-4">
+<span class="material-symbols-outlined text-sm">block</span>
+<span class="text-label-sm">No upgrade applied</span>
+</div>
+</div>
+</div>
+<!-- History Item 3 -->
+<div class="relative pl-16 group">
+<div class="absolute left-4 top-1 w-4 h-4 rounded-full bg-surface-variant group-hover:ring-4 ring-tertiary/20 transition-all"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<p class="text-label-sm text-on-surface-variant font-bold uppercase tracking-wider mb-1">March 05, 2024</p>
+<h4 class="font-headline-sm text-headline-sm mb-1">VIP Lounge Ritual + Facial</h4>
+<p class="text-on-surface-variant text-body-md">Lead Stylist: Marco Rossi • 120 min</p>
+</div>
+<div class="bg-tertiary/5 border border-tertiary/20 p-4 rounded-lg md:max-w-xs">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-label-sm font-bold text-tertiary">AI UPGRADE ACCEPTED</span>
+</div>
+<p class="text-[12px] italic text-on-surface-variant">24k Gold Eye Treatment (+ $65.00)</p>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-12 w-full text-center text-on-surface-variant hover:text-tertiary transition-colors text-label-md underline underline-offset-8">
+                View Full Timeline
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full rounded-t-xl z-50 bg-surface-container/90 backdrop-blur-2xl border-t border-outline-variant/10 shadow-[0_-8px_32px_rgba(0,0,0,0.3)] md:hidden">
+<div class="flex justify-around items-center h-20 px-4 pb-safe">
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-tertiary transition-all active:scale-90">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-tertiary transition-all active:scale-90">
+<span class="material-symbols-outlined">content_cut</span>
+<span class="font-label-sm text-label-sm">Services</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-tertiary transition-all active:scale-90">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-label-sm">AI Aura</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant/70 hover:text-tertiary transition-all active:scale-90">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-tertiary font-bold relative after:content-[''] after:absolute after:-bottom-1 after:w-1 after:h-1 after:bg-tertiary after:rounded-full active:scale-90">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</button>
+</div>
+</nav>
+<!-- Desktop Floating Action -->
+<div class="hidden md:flex fixed bottom-8 right-8 flex-col items-end gap-4 z-50">
+<div class="hidden glass-card p-4 rounded-xl max-w-xs animate-float" id="ai-aura-balloon">
+<p class="text-sm text-on-surface">Alex prefers Sparkling Water with Lemon. Should I notify the concierge?</p>
+<div class="mt-3 flex gap-2">
+<button class="px-3 py-1 bg-tertiary text-on-tertiary rounded text-xs font-bold">Yes</button>
+<button class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded text-xs font-bold">Dismiss</button>
+</div>
+</div>
+<button class="w-16 h-16 bg-gradient-to-tr from-tertiary to-tertiary-fixed rounded-full flex items-center justify-center shadow-xl aura-glow active:scale-90 transition-transform" onclick="document.getElementById('ai-aura-balloon').classList.toggle('hidden')">
+<span class="material-symbols-outlined text-on-tertiary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</button>
+</div>
+<script>
+        // Micro-interaction for spending chart
+        document.querySelectorAll('.flex-1.bg-surface-container-highest, .flex-1.bg-tertiary').forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.style.filter = 'brightness(1.2)';
+                bar.style.transition = 'filter 0.3s ease';
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.style.filter = 'brightness(1)';
+            });
+        });
+    </script>
+</body></html>
